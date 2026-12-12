@@ -156,7 +156,6 @@ export default function MediaArchivePage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedYear, setSelectedYear] = useState<string>("All Years");
-  const [selectedType, setSelectedType] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
@@ -210,13 +209,6 @@ export default function MediaArchivePage() {
         }
       }
 
-      // Media Type filter
-      if (selectedType !== "ALL") {
-        if (item.mediaType !== selectedType) {
-          return false;
-        }
-      }
-
       // Search Query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
@@ -234,7 +226,7 @@ export default function MediaArchivePage() {
 
       return true;
     });
-  }, [mediaList, selectedCategory, selectedYear, selectedType, searchQuery]);
+  }, [mediaList, selectedCategory, selectedYear, searchQuery]);
 
   // Featured memories spotlight
   const featuredMemories = useMemo(() => {
@@ -398,8 +390,8 @@ export default function MediaArchivePage() {
                         setVisibleCount(PAGE_SIZE);
                       }}
                       className={`snap-start shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer shadow-xs ${isActive
-                          ? "bg-[#102643] text-white shadow-md shadow-slate-900/10 scale-[1.02]"
-                          : "bg-white/90 hover:bg-amber-50 text-slate-700 hover:text-amber-950 border border-stone-200 hover:border-amber-400/60"
+                        ? "bg-[#102643] text-white shadow-md shadow-slate-900/10 scale-[1.02]"
+                        : "bg-white/90 hover:bg-amber-50 text-slate-700 hover:text-amber-950 border border-stone-200 hover:border-amber-400/60"
                         }`}
                     >
                       <span>{cat.icon}</span>
@@ -447,8 +439,8 @@ export default function MediaArchivePage() {
                       key={yr}
                       onClick={() => setSelectedYear(yr)}
                       className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${selectedYear === yr
-                          ? "bg-[#102643] text-white shadow-xs"
-                          : "text-slate-600 hover:text-slate-900"
+                        ? "bg-[#102643] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
                         }`}
                     >
                       {yr}
@@ -456,17 +448,6 @@ export default function MediaArchivePage() {
                   ))}
                 </div>
 
-                {/* Media Type Filter */}
-                <select
-                  value={selectedType}
-                  onChange={(e) => setSelectedType(e.target.value)}
-                  className="bg-white border border-stone-300 rounded-full px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-amber-600 shadow-xs cursor-pointer"
-                >
-                  <option value="ALL">All Media Types</option>
-                  <option value="IMAGE">🖼️ Photos Only</option>
-                  <option value="YOUTUBE">▶️ YouTube Videos</option>
-                  <option value="INSTAGRAM_REEL">📱 Instagram Reels</option>
-                </select>
               </div>
             </div>
           </div>
@@ -780,7 +761,6 @@ export default function MediaArchivePage() {
                     onClick={() => {
                       setSelectedCategory("All");
                       setSelectedYear("All Years");
-                      setSelectedType("ALL");
                       setSearchQuery("");
                     }}
                     className="px-5 py-2.5 rounded-full bg-[#102643] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer shadow-sm"

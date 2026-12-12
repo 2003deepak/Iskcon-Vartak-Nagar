@@ -24,6 +24,8 @@ export default function AboutUsPage() {
           </div>
         </section>
 
+
+
         {/* Core Narrative / Introduction */}
         <section className="w-full py-16 sm:py-20 lg:py-28 px-5 sm:px-8 max-w-5xl mx-auto">
           <div className="p-6 sm:p-10 lg:p-14 rounded-2xl lg:rounded-3xl bg-white shadow-sm border border-stone-200/80 text-slate-900 space-y-6">
