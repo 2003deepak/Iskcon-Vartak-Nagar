@@ -85,7 +85,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative w-full h-[90vh] min-h-[580px] max-h-[850px] flex items-center justify-center overflow-hidden bg-[#060d18]"
+      className="relative w-full h-auto min-h-[580px] md:h-[90vh] md:min-h-[580px] md:max-h-[850px] flex flex-col items-center justify-start md:justify-center overflow-hidden bg-[#060d18]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Hero Carousel"
@@ -97,7 +97,7 @@ export default function Hero() {
           <div
             key={slide.id}
             aria-hidden={!isActive}
-            className={`absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
+            className={`absolute inset-x-0 top-0 h-[56.25vw] md:inset-0 md:h-full z-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
               isActive ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
             }`}
           >
@@ -107,13 +107,13 @@ export default function Hero() {
                 src={slide.image}
                 fill
                 sizes="100vw"
-                className={`object-cover ${slide.objectPosition || "object-[center_25%] md:object-center"}`}
+                className={`object-contain md:object-cover ${slide.objectPosition || "object-[center_25%] md:object-center"}`}
                 priority={index === 0}
               />
             </div>
             {/* Subtle Gradient Overlays for optimal contrast and readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#060d18] via-black/35 to-black/25 opacity-80" />
-            <div className="absolute inset-0 bg-black/15" />
+            <div className="absolute inset-x-0 top-0 h-[56.25vw] md:inset-0 md:h-full bg-gradient-to-t from-[#060d18] via-black/35 to-black/25 opacity-80" />
+            <div className="absolute inset-x-0 top-0 h-[56.25vw] md:inset-0 md:h-full bg-black/15" />
           </div>
         );
       })}
@@ -121,7 +121,7 @@ export default function Hero() {
       {/* Dynamic Content Container with Staggered Slide-In Motion */}
       <div
         key={`slide-content-${currentSlide}`}
-        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center pt-12 sm:pt-16 md:pt-20"
+        className="relative z-10 mt-[56.25vw] w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-20 text-center flex flex-col items-center sm:pt-6 md:mt-0 md:pt-20 md:pb-0"
       >
         {/* Eyebrow / Live Badge */}
         <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-amber-500/30 mb-4 sm:mb-5 shadow-lg animate-hero-fade-up [animation-delay:50ms]">
